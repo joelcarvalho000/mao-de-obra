@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mão na Obra MZ — Técnicos Formados &amp; Biscatos Rápidos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .tab-active {
+      border-bottom: 3px solid #ea580c;
+      color: #ea580c;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-orange-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          M
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900">Mão na Obra</span>
+          <span class="ml-1 text-xs font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">MZ</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#explorar" onclick="switchTab('tecnicos')" class="hover:text-orange-600 transition">Encontrar Técnicos</a>
+        <a href="#explorar" onclick="switchTab('biscatos')" class="hover:text-orange-600 transition">Mural de Biscatos</a>
+        <a href="#como-funciona" class="hover:text-orange-600 transition">Como Funciona</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openModal('modal-biscato')" class="hidden sm:inline-flex items-center px-3.5 py-2 text-sm font-semibold text-orange-600 bg-orange-50 hover:bg-orange-100 rounded-lg transition">
+          + Pedir Serviço
+        </button>
+        <button onclick="openModal('modal-tecnico')" class="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg shadow-sm transition">
+          Sou Técnico Formado
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs font-semibold mb-5">
+          <span>🎓</span> Formou-se e procura trabalho prático? Comece pelos biscatos!
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+          Conectamos técnicos recém-formados a clientes que precisam de <span class="text-orange-400">biscatos hoje</span>.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed">
+          Construção civil, carpintaria, eletricidade, canalização, serralharia e informática. Divulgue o seu curso técnico, ganhe renda extra e construa a sua reputação sem intermediários.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="bg-white p-2 rounded-xl shadow-xl grid grid-cols-1 sm:grid-cols-12 gap-2 text-slate-800">
+          <div class="sm:col-span-5 flex items-center px-3 border-b sm:border-b-0 sm:border-r border-slate-200 py-2 sm:py-0">
+            <svg class="w-5 h-5 text-slate-400 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="searchInput" type="text" placeholder="Ex: pedreiro, porta de madeira, tomada..." class="w-full text-sm focus:outline-none" oninput="renderAll()" />
+          </div>
+
+          <div class="sm:col-span-3 flex items-center px-3 border-b sm:border-b-0 sm:border-r border-slate-200 py-2 sm:py-0">
+            <select id="categoryFilter" class="w-full text-sm bg-transparent focus:outline-none text-slate-700" onchange="renderAll()">
+              <option value="Todas">Todas as Áreas</option>
+              <option value="Construção Civil">Construção Civil</option>
+              <option value="Carpintaria">Carpintaria</option>
+              <option value="Eletricidade">Eletricidade</option>
+              <option value="Canalização">Canalização</option>
+              <option value="Serralharia">Serralharia</option>
+              <option value="Informática">Informática</option>
+              <option value="Pintura">Pintura</option>
+              <option value="Mecânica">Mecânica</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2 flex items-center px-3 py-2 sm:py-0">
+            <select id="cityFilter" class="w-full text-sm bg-transparent focus:outline-none text-slate-700" onchange="renderAll()">
+              <option value="Todas">Todas Cidades</option>
+              <option value="Quelimane">Quelimane</option>
+              <option value="Maputo">Maputo</option>
+              <option value="Matola">Matola</option>
+              <option value="Beira">Beira</option>
+              <option value="Nampula">Nampula</option>
+              <option value="Tete">Tete</option>
+              <option value="Chimoio">Chimoio</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <a href="#explorar" class="w-full h-full min-h-[42px] bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm rounded-lg flex items-center justify-center transition">
+              Procurar
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-3 gap-4 max-w-lg mt-8 pt-6 border-t border-slate-700/80 text-sm">
+          <div>
+            <p id="statTecnicos" class="text-2xl font-extrabold text-white">0</p>
+            <p class="text-slate-400 text-xs">Técnicos Formados</p>
+          </div>
+          <div>
+            <p id="statBiscatos" class="text-2xl font-extrabold text-orange-400">0</p>
+            <p class="text-slate-400 text-xs">Biscatos Abertos</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-emerald-400">0% Taxa</p>
+            <p class="text-slate-400 text-xs">Contacto Direto</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Directory & Biscatos Section -->
+  <main id="explorar" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <!-- Tabs + Action Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 mb-6 gap-4">
+      <div class="flex gap-6">
+        <button id="tab-tecnicos" onclick="switchTab('tecnicos')" class="pb-3 text-sm sm:text-base tab-active transition">
+          👷 Técnicos Disponíveis (<span id="countTecnicos">0</span>)
+        </button>
+        <button id="tab-biscatos" onclick="switchTab('biscatos')" class="pb-3 text-sm sm:text-base text-slate-500 hover:text-slate-800 font-medium transition">
+          📋 Mural de Biscatos (<span id="countBiscatos">0</span>)
+        </button>
+      </div>
+
+      <div class="flex gap-2 pb-2 sm:pb-0">
+        <button onclick="openModal('modal-tecnico')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition">
+          + Cadastrar Meu Serviço
+        </button>
+        <button onclick="openModal('modal-biscato')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition">
+          + Publicar um Biscato
+        </button>
+      </div>
+    </div>
+
+    <!-- Section: Técnicos -->
+    <section id="view-tecnicos">
+      <div id="tecnicosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="emptyTecnicos" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200">
+        <p class="text-lg font-bold text-slate-700">Nenhum técnico encontrado com esses filtros.</p>
+        <p class="text-sm text-slate-500 mt-1">Tente limpar a pesquisa ou cadastre o seu perfil técnico agora.</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 text-sm font-semibold bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700">
+          Limpar Filtros
+        </button>
+      </div>
+    </section>
+
+    <!-- Section: Biscatos -->
+    <section id="view-biscatos" class="hidden">
+      <div id="biscatosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <div id="emptyBiscatos" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200">
+        <p class="text-lg font-bold text-slate-700">Nenhum biscato encontrado com esses filtros.</p>
+        <p class="text-sm text-slate-500 mt-1">Publique uma necessidade de serviço ou limpe os filtros.</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 text-sm font-semibold bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700">
+          Limpar Filtros
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Como Funciona -->
+  <section id="como-funciona" class="bg-white border-t border-slate-200 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Como funciona o Mão na Obra MZ</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">Uma ponte simples para quem tem certificado técnico transformar o conhecimento em rendimento.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 font-extrabold flex items-center justify-center mb-4">1</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Mostre a sua Formação</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Cadastre o curso que concluiu (Instituto Industrial, IFPELAC, INEFP ou escola técnica), a sua cidade e os pequenos serviços que realiza.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 font-extrabold flex items-center justify-center mb-4">2</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Candidate-se a Biscatos</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Moradores e pequenas empresas publicam tarefas rápidas — reparar um telhado, montar um guarda-fato ou instalar tomadas.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-700 font-extrabold flex items-center justify-center mb-4">3</div>
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Negocie Direto no WhatsApp</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Sem comissões descontadas. Combine o preço em Meticais, o horário e o material diretamente com o cliente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p><strong class="text-white">Mão na Obra MZ</strong> — Oportunidades práticas para jovens técnicos formados.</p>
+      <p class="text-xs text-slate-500">Dica: Combine sempre o orçamento e os materiais antes de iniciar o trabalho.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Cadastrar Técnico -->
+  <div id="modal-tecnico" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">Cadastrar Meu Perfil Técnico</h3>
+        <button onclick="closeModal('modal-tecnico')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+
+      <form id="formTecnico" onsubmit="handleAddTecnico(event)" class="space-y-4 text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nome Completo *</label>
+          <input required name="nome" type="text" placeholder="Ex: António Mucavel" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Área / Curso Técnico *</label>
+            <select required name="area" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+              <option value="Construção Civil">Construção Civil</option>
+              <option value="Carpintaria">Carpintaria</option>
+              <option value="Eletricidade">Eletricidade</option>
+              <option value="Canalização">Canalização</option>
+              <option value="Serralharia">Serralharia</option>
+              <option value="Informática">Informática</option>
+              <option value="Pintura">Pintura</option>
+              <option value="Mecânica">Mecânica</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Instituição de Formação *</label>
+            <input required name="instituicao" type="text" placeholder="Ex: IFPELAC / Instituto Industrial" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Cidade *</label>
+            <select required name="cidade" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+              <option value="Quelimane">Quelimane</option>
+              <option value="Maputo">Maputo</option>
+              <option value="Matola">Matola</option>
+              <option value="Beira">Beira</option>
+              <option value="Nampula">Nampula</option>
+              <option value="Tete">Tete</option>
+              <option value="Chimoio">Chimoio</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Bairro *</label>
+            <input required name="bairro" type="text" placeholder="Ex: Bairro Floresta / Alto Maé" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">WhatsApp (com 258) *</label>
+            <input required name="whatsapp" type="tel" placeholder="Ex: 258841234567" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Valor Base / Diária (MT) *</label>
+            <input required name="preco" type="text" placeholder="Ex: A partir de 800 MT" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Especialidades e Biscatos que faz *</label>
+          <textarea required name="descricao" rows="3" placeholder="Ex: Assentamento de tijolos, reboco, colocação de mosaicos e pequenos reparos em paredes." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-tecnico')" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-orange-600 text-white font-semibold hover:bg-orange-700">Publicar Perfil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Publicar Biscato -->
+  <div id="modal-biscato" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">Publicar um Biscato / Serviço</h3>
+        <button onclick="closeModal('modal-biscato')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+
+      <form id="formBiscato" onsubmit="handleAddBiscato(event)" class="space-y-4 text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Título do Serviço *</label>
+          <input required name="titulo" type="text" placeholder="Ex: Consertar fechadura e dobradiça de porta de madeira" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Área Necessária *</label>
+            <select required name="area" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+              <option value="Construção Civil">Construção Civil</option>
+              <option value="Carpintaria">Carpintaria</option>
+              <option value="Eletricidade">Eletricidade</option>
+              <option value="Canalização">Canalização</option>
+              <option value="Serralharia">Serralharia</option>
+              <option value="Informática">Informática</option>
+              <option value="Pintura">Pintura</option>
+              <option value="Mecânica">Mecânica</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Orçamento Estimado (MT) *</label>
+            <input required name="orcamento" type="text" placeholder="Ex: 1.500 MT" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Cidade *</label>
+            <select required name="cidade" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500">
+              <option value="Quelimane">Quelimane</option>
+              <option value="Maputo">Maputo</option>
+              <option value="Matola">Matola</option>
+              <option value="Beira">Beira</option>
+              <option value="Nampula">Nampula</option>
+              <option value="Tete">Tete</option>
+              <option value="Chimoio">Chimoio</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Bairro *</label>
+            <input required name="bairro" type="text" placeholder="Ex: Chuabo Dembe" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Seu Nome *</label>
+            <input required name="cliente" type="text" placeholder="Ex: Dona Marta" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Seu WhatsApp (com 258) *</label>
+            <input required name="whatsapp" type="tel" placeholder="Ex: 258829876543" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Detalhes do Biscato *</label>
+          <textarea required name="descricao" rows="3" placeholder="Explique o que precisa ser feito e se já possui os materiais." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-biscato')" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-orange-600 text-white font-semibold hover:bg-orange-700">Publicar Pedido</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Detalhes / Candidatura -->
+  <div id="modal-detalhes" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div id="detalhesContent" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl"></div>
+  </div>
+
+  <script>
+    const INITIAL_TECNICOS = [
+      {
+        id: 1,
+        nome: "Carlos Alberto Tembe",
+        area: "Construção Civil",
+        instituicao: "Instituto Industrial e Comercial",
+        cidade: "Quelimane",
+        bairro: "Bairro Floresta",
+        whatsapp: "258840001111",
+        preco: "A partir de 900 MT/dia",
+        disponivel: true,
+        descricao: "Técnico médio em Construção Civil. Faço levantamento de muros, reboco, assentamento de tijolos, mosaicos e pequenos reparos estruturais."
+      },
+      {
+        id: 2,
+        nome: "Mateus Joaquim Nhabanga",
+        area: "Carpintaria",
+        instituicao: "IFPELAC",
+        cidade: "Maputo",
+        bairro: "Polana Caniço",
+        whatsapp: "258840002222",
+        preco: "A partir de 850 MT",
+        disponivel: true,
+        descricao: "Formado em Carpintaria e Marcenaria. Montagem de portas, reparação de fechaduras, cofragem para obras e móveis simples sob medida."
+      },
+      {
+        id: 3,
+        nome: "Celina Rosa Macuácua",
+        area: "Eletricidade",
+        instituicao: "Escola Técnica Profissional",
+        cidade: "Beira",
+        bairro: "Munhava",
+        whatsapp: "258840003333",
+        preco: "A partir de 750 MT",
+        disponivel: true,
+        descricao: "Instalação de tomadas, disjuntores, iluminação residencial, troca de chuveiros elétricos e deteção de curto-circuitos."
+      },
+      {
+        id: 4,
+        nome: "Ernesto Paulo Sitoe",
+        area: "Canalização",
+        instituicao: "INEFP",
+        cidade: "Quelimane",
+        bairro: "Icídua",
+        whatsapp: "258840004444",
+        preco: "A partir de 700 MT",
+        disponivel: true,
+        descricao: "Reparação de fugas de água, instalação de torneiras, autoclismos, tanques de água e tubagem PVC residencial."
+      },
+      {
+        id: 5,
+        nome: "Sérgio Bento Mondlane",
+        area: "Serralharia",
+        instituicao: "Instituto Industrial",
+        cidade: "Matola",
+        bairro: "Liberdade",
+        whatsapp: "258840005555",
+        preco: "A partir de 1.000 MT",
+        disponivel: true,
+        descricao: "Soldadura de portões, gradeamento de janelas, reparação de dobradiças metálicas e estruturas leves."
+      },
+      {
+        id: 6,
+        nome: "Fátima Isabel Cossa",
+        area: "Informática",
+        instituicao: "Universidade / Curso Técnico",
+        cidade: "Nampula",
+        bairro: "Muatala",
+        whatsapp: "258840006666",
+        preco: "A partir de 600 MT",
+        disponivel: true,
+        descricao: "Formatação de computadores, instalação de Office e antivírus, configuração de redes Wi-Fi e suporte técnico ao domicílio."
+      }
+    ];
+
+    const INITIAL_BISCATOS = [
+      {
+        id: 101,
+        titulo: "Rebocar muro lateral de 6 metros",
+        area: "Construção Civil",
+        orcamento: "2.500 MT",
+        cidade: "Quelimane",
+        bairro: "Bairro Floresta",
+        cliente: "Sr. Manuel",
+        whatsapp: "258820001111",
+        data: "Hoje",
+        descricao: "Preciso de um pedreiro formado para rebocar a parte interna de um muro. Cimento e areia já estão no local."
+      },
+      {
+        id: 102,
+        titulo: "Ajustar 3 portas de madeira e trocar fechaduras",
+        area: "Carpintaria",
+        orcamento: "1.400 MT",
+        cidade: "Maputo",
+        bairro: "Zimpeto",
+        cliente: "Dona Cláudia",
+        whatsapp: "258820002222",
+        data: "Hoje",
+        descricao: "As portas estão a raspar no chão por causa da humidade e uma fechadura precisa ser substituída."
+      },
+      {
+        id: 103,
+        titulo: "Instalar 4 tomadas e 2 lâmpadas na varanda",
+        area: "Eletricidade",
+        orcamento: "1.200 MT",
+        cidade: "Beira",
+        bairro: "Macúti",
+        cliente: "Rafael",
+        whatsapp: "258820003333",
+        data: "Ontem",
+        descricao: "Serviço rápido de meio dia. Tenho os fios e tomadas comprados, falta apenas a mão de obra."
+      },
+      {
+        id: 104,
+        titulo: "Consertar vazamento no tubo do tanque de água",
+        area: "Canalização",
+        orcamento: "900 MT",
+        cidade: "Quelimane",
+        bairro: "Sangareia",
+        cliente: "Alberto",
+        whatsapp: "258820004444",
+        data: "Há 2 dias",
+        descricao: "O tubo de saída do tanque elevado está a pingar constantemente e precisa de nova vedação/joelho."
+      }
+    ];
+
+    let tecnicos = JSON.parse(localStorage.getItem('mao_na_obra_tecnicos')) || INITIAL_TECNICOS;
+    let biscatos = JSON.parse(localStorage.getItem('mao_na_obra_biscatos')) || INITIAL_BISCATOS;
+
+    function saveData() {
+      localStorage.setItem('mao_na_obra_tecnicos', JSON.stringify(tecnicos));
+      localStorage.setItem('mao_na_obra_biscatos', JSON.stringify(biscatos));
+    }
+
+    function switchTab(tab) {
+      const viewTecnicos = document.getElementById('view-tecnicos');
+      const viewBiscatos = document.getElementById('view-biscatos');
+      const tabTecnicos = document.getElementById('tab-tecnicos');
+      const tabBiscatos = document.getElementById('tab-biscatos');
+
+      if (tab === 'tecnicos') {
+        viewTecnicos.classList.remove('hidden');
+        viewBiscatos.classList.add('hidden');
+        tabTecnicos.classList.add('tab-active');
+        tabTecnicos.classList.remove('text-slate-500');
+        tabBiscatos.classList.remove('tab-active');
+        tabBiscatos.classList.add('text-slate-500');
+      } else {
+        viewBiscatos.classList.remove('hidden');
+        viewTecnicos.classList.add('hidden');
+        tabBiscatos.classList.add('tab-active');
+        tabBiscatos.classList.remove('text-slate-500');
+        tabTecnicos.classList.remove('tab-active');
+        tabTecnicos.classList.add('text-slate-500');
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = 'Todas';
+      document.getElementById('cityFilter').value = 'Todas';
+      renderAll();
+    }
+
+    function getFilters() {
+      return {
+        query: document.getElementById('searchInput').value.toLowerCase().trim(),
+        category: document.getElementById('categoryFilter').value,
+        city: document.getElementById('cityFilter').value
+      };
+    }
+
+    function renderTecnicos() {
+      const { query, category, city } = getFilters();
+      const grid = document.getElementById('tecnicosGrid');
+      const empty = document.getElementById('emptyTecnicos');
+
+      const filtered = tecnicos.filter(t => {
+        const matchCat = category === 'Todas' || t.area === category;
+        const matchCity = city === 'Todas' || t.cidade === city;
+        const matchQuery = !query ||
+          t.nome.toLowerCase().includes(query) ||
+          t.area.toLowerCase().includes(query) ||
+          t.descricao.toLowerCase().includes(query) ||
+          t.bairro.toLowerCase().includes(query) ||
+          t.instituicao.toLowerCase().includes(query);
+        return matchCat && matchCity && matchQuery;
+      });
+
+      document.getElementById('countTecnicos').textContent = filtered.length;
+      document.getElementById('statTecnicos').textContent = tecnicos.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(t => {
+        const initials = t.nome.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
+        const waMsg = encodeURIComponent(`Olá ${t.nome}, vi o seu perfil de ${t.area} no site Mão na Obra MZ e gostaria de pedir um orçamento para um biscato.`);
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center shrink-0">
+                    ${initials}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-slate-900 leading-snug">${t.nome}</h3>
+                    <span class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-orange-100 text-orange-800 mt-0.5">
+                      ${t.area}
+                    </span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                  ✓ Formado
+                </span>
+              </div>
+
+              <div class="text-xs text-slate-500 space-y-1 mb-3 bg-slate-50 p-2.5 rounded-lg">
+                <p>🎓 <strong>Curso:</strong> ${t.instituicao}</p>
+                <p>📍 <strong>Local:</strong> ${t.cidade} — ${t.bairro}</p>
+                <p>💰 <strong>Tarifa:</strong> <span class="text-slate-800 font-semibold">${t.preco}</span></p>
+              </div>
+
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                ${t.descricao}
+              </p>
+            </div>
+
+            <div class="flex gap-2 pt-3 border-t border-slate-100">
+              <button onclick="verTecnico(${t.id})" class="flex-1 py-2 px-3 text-xs font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+                Ver Perfil
+              </button>
+              <a href="https://wa.me/${t.whatsapp}?text=${waMsg}" target="_blank" rel="noopener" class="flex-1 py-2 px-3 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-center transition">
+                WhatsApp
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderBiscatos() {
+      const { query, category, city } = getFilters();
+      const grid = document.getElementById('biscatosGrid');
+      const empty = document.getElementById('emptyBiscatos');
+
+      const filtered = biscatos.filter(b => {
+        const matchCat = category === 'Todas' || b.area === category;
+        const matchCity = city === 'Todas' || b.cidade === city;
+        const matchQuery = !query ||
+          b.titulo.toLowerCase().includes(query) ||
+          b.area.toLowerCase().includes(query) ||
+          b.descricao.toLowerCase().includes(query) ||
+          b.bairro.toLowerCase().includes(query);
+        return matchCat && matchCity && matchQuery;
+      });
+
+      document.getElementById('countBiscatos').textContent = filtered.length;
+      document.getElementById('statBiscatos').textContent = biscatos.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(b => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                ${b.area}
+              </span>
+              <span class="text-xs text-slate-400">${b.data}</span>
+            </div>
+
+            <h3 class="font-bold text-lg text-slate-900 mb-2">${b.titulo}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">${b.descricao}</p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-50 p-3 rounded-xl mb-3">
+              <span class="text-slate-600">📍 <strong>${b.cidade}</strong> (${b.bairro})</span>
+              <span class="font-extrabold text-emerald-700 text-sm">Orçamento: ${b.orcamento}</span>
+            </div>
+
+            <button onclick="candidatarBiscato(${b.id})" class="w-full py-2.5 px-4 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition">
+              Candidatar-se a este Biscato
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderTecnicos();
+      renderBiscatos();
+    }
+
+    function handleAddTecnico(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const novo = {
+        id: Date.now(),
+        nome: fd.get('nome'),
+        area: fd.get('area'),
+        instituicao: fd.get('instituicao'),
+        cidade: fd.get('cidade'),
+        bairro: fd.get('bairro'),
+        whatsapp: fd.get('whatsapp').replace(/\D/g, ''),
+        preco: fd.get('preco'),
+        disponivel: true,
+        descricao: fd.get('descricao')
+      };
+      tecnicos.unshift(novo);
+      saveData();
+      e.target.reset();
+      closeModal('modal-tecnico');
+      switchTab('tecnicos');
+      renderAll();
+    }
+
+    function handleAddBiscato(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const novo = {
+        id: Date.now(),
+        titulo: fd.get('titulo'),
+        area: fd.get('area'),
+        orcamento: fd.get('orcamento'),
+        cidade: fd.get('cidade'),
+        bairro: fd.get('bairro'),
+        cliente: fd.get('cliente'),
+        whatsapp: fd.get('whatsapp').replace(/\D/g, ''),
+        data: 'Agora mesmo',
+        descricao: fd.get('descricao')
+      };
+      biscatos.unshift(novo);
+      saveData();
+      e.target.reset();
+      closeModal('modal-biscato');
+      switchTab('biscatos');
+      renderAll();
+    }
+
+    function verTecnico(id) {
+      const t = tecnicos.find(item => item.id === id);
+      if (!t) return;
+      const waMsg = encodeURIComponent(`Olá ${t.nome}, vi o seu perfil de ${t.area} no site Mão na Obra MZ e gostaria de falar sobre um serviço.`);
+      document.getElementById('detalhesContent').innerHTML = `
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-orange-100 text-orange-800">${t.area}</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-1">${t.nome}</h3>
+          </div>
+          <button onclick="closeModal('modal-detalhes')" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+        </div>
+        <div class="space-y-2 text-sm text-slate-600 bg-slate-50 p-3.5 rounded-xl mb-4">
+          <p>🎓 <strong>Formação:</strong> ${t.instituicao}</p>
+          <p>📍 <strong>Localização:</strong> ${t.cidade}, ${t.bairro}</p>
+          <p>💰 <strong>Valor estimado:</strong> ${t.preco}</p>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed mb-5">${t.descricao}</p>
+        <div class="flex gap-2">
+          <button onclick="closeModal('modal-detalhes')" class="flex-1 py-2.5 rounded-lg bg-slate-100 text-slate-700 font-semibold text-sm">Fechar</button>
+          <a href="https://wa.me/${t.whatsapp}?text=${waMsg}" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm text-center">
+            Chamar no WhatsApp
+          </a>
+        </div>
+      `;
+      openModal('modal-detalhes');
+    }
+
+    function candidatarBiscato(id) {
+      const b = biscatos.find(item => item.id === id);
+      if (!b) return;
+      document.getElementById('detalhesContent').innerHTML = `
+        <div class="flex justify-between items-start mb-3">
+          <h3 class="text-lg font-extrabold text-slate-900">Candidatar-se ao Biscato</h3>
+          <button onclick="closeModal('modal-detalhes')" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+        </div>
+        <p class="text-xs text-slate-500 mb-3">Serviço: <strong class="text-slate-800">${b.titulo}</strong> (${b.orcamento})</p>
+        <form onsubmit="enviarCandidaturaWhatsApp(event, ${b.id})" class="space-y-3 text-sm">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Seu Nome *</label>
+            <input required id="candNome" type="text" placeholder="Seu nome completo" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Seu Curso / Formação *</label>
+            <input required id="candCurso" type="text" placeholder="Ex: Técnico de ${b.area} (IFPELAC)" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Mensagem rápida para o cliente</label>
+            <textarea id="candMsg" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg">Tenho disponibilidade para fazer este serviço hoje mesmo.</textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
+            Enviar Proposta no WhatsApp de ${b.cliente}
+          </button>
+        </form>
+      `;
+      openModal('modal-detalhes');
+    }
+
+    function enviarCandidaturaWhatsApp(e, id) {
+      e.preventDefault();
+      const b = biscatos.find(item => item.id === id);
+      const nome = document.getElementById('candNome').value;
+      const curso = document.getElementById('candCurso').value;
+      const msg = document.getElementById('candMsg').value;
+      const texto = encodeURIComponent(
+        `Olá ${b.cliente}! Vi o seu pedido "${b.titulo}" no Mão na Obra MZ.
+
+` +
+        `Meu nome é *${nome}*, sou formado em *${curso}*.
+` +
+        `${msg}`
+      );
+      window.open(`https://wa.me/${b.whatsapp}?text=${texto}`, '_blank');
+      closeModal('modal-detalhes');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
